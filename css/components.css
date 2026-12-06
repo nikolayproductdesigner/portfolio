@@ -31,6 +31,7 @@
 .button-middle:active { background-color: var(--light-grey-active); }
 
 .button-fixed-92 { width: 92px; padding-inline: 0; }
+.button:is([data-link="cv"], [data-link="tg"]) { font-size: 20px; }
 
 /* Segment control — «Frame 1» */
 .switch {
@@ -54,7 +55,7 @@
   left: 4px;
   border-radius: var(--radius-pill);
   background: var(--black);
-  box-shadow: var(--shadow-inset);
+  box-shadow: var(--shadow-inset-bottom);
   transition: translate 280ms cubic-bezier(.4, 0, .2, 1),
               width 300ms cubic-bezier(.34, 1.3, .64, 1) 0.22s;
 }
@@ -92,6 +93,17 @@
   cursor: default;
 }
 
+/* Обводка поверх содержимого медиаблока, в том числе при масштабировании через data-fit */
+.media-outline { position: relative; }
+.media-outline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 calc(var(--stroke-width) / var(--fit, 1)) var(--border);
+  pointer-events: none;
+}
+
 /* Шапка */
 .main-header {
   position: fixed;
@@ -116,7 +128,13 @@
     translate: -50% 0;
   }
 }
-.main-header-logo img { width: 56px; height: 54px; }
+.main-header-logo {
+  display: grid;
+  place-items: start;
+  width: 56px;
+  height: 56px;
+  margin-block: calc((var(--header-height) - 56px) / 2);
+}
 .header-buttons {
   display: flex;
   gap: 8px;
@@ -141,7 +159,6 @@
   color: var(--white);
   background-color: var(--black);
   box-shadow: var(--stroke-inside),
-              inset 0 4px 12px 0 rgba(255, 255, 255, 0.16),
               inset 0 -4px 12px 0 #18141E;
 }
 .button-dark:hover  { background-color: #110E15; }
@@ -150,9 +167,10 @@
 /* Мобилка: шапка ниже (48), кнопки и свич компактнее, чтобы всё влезало в 320–375 */
 @media (max-width: 767px) {
   :root { --header-height: 48px; }
-  .main-header .button { padding-inline: 20px; font-size: 16px; }
+  .main-header .button { padding-inline: 20px; }
   .main-header .button-fixed-92 { width: auto; }
-  .main-header-logo img { width: 48px; height: 46px; }
+  .main-header-logo { align-items: center; }
+  .main-header-logo img { width: var(--header-height); height: auto; }
   .main-header .switch { font-size: 16px; }
   .main-header .switch-item { height: 40px; padding-inline: 16px; }
 }

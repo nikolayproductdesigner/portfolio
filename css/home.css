@@ -116,7 +116,6 @@
   border-radius: var(--radius-pill);
   background-color: var(--black);
   box-shadow: var(--stroke-inside),
-              inset 0 4px 12px 0 rgba(255, 255, 255, 0.16),
               inset 0 -4px 12px 0 #19151E;
   color: var(--white);
   font-size: 20px;

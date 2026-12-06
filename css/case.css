@@ -128,11 +128,15 @@
 
 /* Картинки на всю ширину */
 .case-img {
-  display: block;
   width: 100%;
-  height: auto;
   border-radius: var(--radius-media);
 }
+.case-img > img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+.case--email .case-section .case-img { border-radius: 14px; }
 
 /* Карточка с телефонами: 1040×660, телефоны 249×540 */
 .case-phones {
@@ -337,12 +341,15 @@
   font-size: 20px;
   line-height: 1.5;
 }
+.case-compare figure > .media-outline {
+  width: 100%;
+  border-radius: 8px;
+}
 .case-compare figure img {
-  display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: inherit;
 }
 .case-compare figure img.is-old { opacity: 0.4; }
 .case-compare-arrow {

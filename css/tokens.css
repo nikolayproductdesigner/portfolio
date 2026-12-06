@@ -17,9 +17,10 @@
   --font-hand: "Nothing You Could Do", cursive;
 
   /* эффекты */
-  --shadow-inset: inset 0 4px 8px 0 rgba(255, 255, 255, 0.20),
-                  inset 0 -4px 8px 0 rgba(37, 31, 46, 0.04);
-  --stroke-inside: inset 0 0 0 0.5px var(--border); /* обводка внутрь, как в Figma */
+  --shadow-inset-bottom: inset 0 -4px 8px 0 rgba(37, 31, 46, 0.04);
+  --shadow-inset: inset 0 4px 8px 0 rgba(255, 255, 255, 0.20), var(--shadow-inset-bottom);
+  --stroke-width: 0.5px;
+  --stroke-inside: inset 0 0 0 var(--stroke-width) var(--border); /* обводка внутрь, как в Figma */
   --blur: blur(4px);
 
   /* сетка и отступы */

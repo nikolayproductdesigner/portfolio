@@ -33,11 +33,16 @@ document.querySelectorAll('.switch').forEach(sw => {
     sw.dispatchEvent(new CustomEvent('switch:change', { detail: el }));
   }));
 
-  document.fonts.ready.then(() => {
-    const active = sw.querySelector('.is-active');
+  // При смене размеров подложка сразу подгоняется под активную кнопку.
+  const observer = new ResizeObserver(() => {
+    const active = sw.querySelector('.switch-item.is-active');
+    pill.style.transition = 'none';
     movePill(active);
     prevOffsetLeft = active.offsetLeft;
+    void pill.offsetWidth;
+    pill.style.removeProperty('transition');
   });
+  items.forEach(el => observer.observe(el, { box: 'border-box' }));
 });
 
 // ——— Табы (главная) ———
