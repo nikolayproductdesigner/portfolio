@@ -75,7 +75,7 @@
 /* Табы, которые переключает segment control */
 [data-tab-panel][hidden] { display: none; }
 
-/* Обложки кейсов: картинка 809×525 со стрелкой, под ней подпись */
+/* Обложки кейсов: картинка 809×525, под ней подпись */
 .works {
   grid-column: 6 / 13;
   grid-row: 1 / 3;
@@ -93,42 +93,37 @@
   display: block;
   aspect-ratio: 809 / 525;
   overflow: hidden;
-  border-radius: var(--radius-media);
-  background-color: var(--light-grey);
+  background-color: var(--cover-background);
 }
-.work-preview--violet { background-color: var(--light-violet); }
 .work-preview > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .4s cubic-bezier(.4, 0, .2, 1);
 }
-/* Кружок ↗ — тёмный, 48px, 16 от правого верхнего угла */
-.work-arrow {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+/* В этих обложках фон входит в изображение. Фильтр меняет только близкий к фону цвет. */
+.work-preview:not(.work-preview--antifraud) > img { filter: url("#cover-background"); }
+.work-preview--antifraud {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-pill);
-  background-color: var(--black);
-  box-shadow: var(--stroke-inside),
-              inset 0 -4px 12px 0 #19151E;
-  color: var(--white);
-  font-size: 20px;
-  line-height: 1.5;
-  transition: transform .3s cubic-bezier(.4, 0, .2, 1);
 }
-@media (hover: hover) {
-  .work:hover .work-preview > img { transform: scale(1.02); }
-  .work:hover .work-arrow { transform: scale(1.08); }
+.work-preview--antifraud > img {
+  width: 82.4%;
+  height: auto;
+  border-radius: 1.6% / 2.5%;
 }
-@media (prefers-reduced-motion: reduce) {
-  .work-preview > img,
-  .work-arrow { transition: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-preview {
+    /* Обложка растёт от центра и оставляет минимум 4px до края окна. */
+    --cover-growth: calc(2 * (var(--page-padding) - 4px));
+    transform-origin: center;
+    transition: transform .4s cubic-bezier(.4, 0, .2, 1);
+  }
+  .work-preview:hover { transform: scale(1.02); }
+  @supports (transform: scale(min(1.02, 1 + 40px / 100cqi))) {
+    .works { container-type: inline-size; }
+    .work-preview:hover { transform: scale(min(1.02, 1 + var(--cover-growth) / 100cqi)); }
+  }
 }
 
 /* Футер: текст внизу левой колонки, низ — по низу последней подписи */
@@ -164,7 +159,6 @@
   justify-content: center;
   gap: 40px;
   overflow: hidden;
-  border-radius: calc(var(--radius-media) / var(--fit, 1)); /* при уменьшении (js/fit.js) скругление остаётся 24 */
   background-color: var(--shot-bg);
 }
 .shot-img {
@@ -178,13 +172,6 @@
 .shot-img--desktop  { width: 954.62px;  height: 620px; }
 .shot-img--banner   { width: 1114.29px; height: 360px; border-radius: 0; box-shadow: none; }
 .shot-img--showcase { width: 1093.2px;  height: 710px; border-radius: 0; box-shadow: none; }
-
-/* «НА ГЛАВНУЮ» под шотами: 60 сверху и снизу */
-.shots-back {
-  display: flex;
-  justify-content: center;
-  padding-block: 60px calc(60px - var(--page-padding));
-}
 
 /* Видео-кружок — Figma «video» 759:7309 */
 html:has(.video-note[open]) { overflow: hidden; }
@@ -275,9 +262,5 @@ html:has(.video-note[open]) { overflow: hidden; }
   .hero-loom-media { width: 80px; height: 80px; }
   .works { gap: 40px; }
   .work { gap: 12px; }
-  .work-arrow { top: 12px; right: 12px; width: 40px; height: 40px; font-size: 18px; }
   .main-footer { padding-top: 0; }
-
-  .shots-back { padding-block: 40px calc(40px - var(--page-padding)); }
-  .shots-back .button-big { height: 80px; padding-inline: 40px; }
 }

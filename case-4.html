@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113677863', 'ym');
+
+        ym(113677863, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/113677863" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+    <title>Подача жалоб в антифрод-сервисе — Николай Грачев</title>
+    <meta name="description" content="Как я спроектировал подачу жалоб на рекламу в антифрод-сервисе. За первый месяц клиенты отправили несколько тысяч жалоб в Google, и около 70% из них Google одобрил.">
+    <link rel="preload" href="fonts/tt-interphases-pro-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/tt-interphases-pro-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/case.css">
+  </head>
+  <body>
+    <header class="main-header">
+      <a class="button button-small" href="index.html">на главную</a>
+      <nav class="header-buttons">
+        <a class="button button-small button-fixed-92" href="https://drive.google.com/file/d/1xHJryMdsmioFay20EzBZMsBdah8leiih/view" target="_blank" rel="noopener" data-link="cv">cv</a>
+        <a class="button button-small button-fixed-92" href="https://t.me/kolya01101110" target="_blank" rel="noopener" data-link="tg">tg</a>
+      </nav>
+    </header>
+
+    <main class="case case--antifraud">
+      <h1 class="case-title text-h1">Спроектировал подачу жалоб на&nbsp;рекламу в&nbsp;антифрод-сервисе. За&nbsp;первый месяц клиенты отправили несколько тысяч жалоб в&nbsp;Google.</h1>
+
+      <div class="case-media-block">
+        <div class="case-img media-outline">
+          <img src="case-4/resolved.webp" alt="Список рассмотренных жалоб. Для каждого объявления видны страна, номер жалобы и статус." width="2080" height="1196">
+        </div>
+        <a class="button button-big button-dark" href="https://nikolayproductdesigner.github.io/bluepear-prototype/" target="_blank" rel="noopener noreferrer" data-link="prototype">
+          <img src="images/icon-prototype.svg" alt="" width="24" height="24">ССЫЛКА НА ПРОТОТИП
+        </a>
+      </div>
+
+      <section class="case-text">
+        <h2 class="case-label">Продукт</h2>
+        <p class="case-lead">Сервис круглосуточно проверяет выдачу Google по&nbsp;заданным запросам. Бренд видит, кто&nbsp;перехватывает его&nbsp;трафик, и&nbsp;может избежать лишних расходов на&nbsp;рекламу и&nbsp;комиссии партнёрам.</p>
+      </section>
+
+      <section class="case-text">
+        <h2 class="case-label">Пользователи</h2>
+        <p class="case-small"><strong>PPC-специалист</strong><br>Настраивает поисковую рекламу бренда. Отслеживает конкурентов в&nbsp;разных странах и&nbsp;сравнивает их&nbsp;объявления со&nbsp;своими.</p>
+        <p class="case-small"><strong>Affiliate-менеджер</strong><br>Ведёт партнёрскую программу. По&nbsp;ID в&nbsp;ссылке определяет, кто&nbsp;запустил рекламу, и&nbsp;проверяет, соблюдает ли&nbsp;партнёр условия программы.</p>
+        <p class="case-small"><strong>Compliance&nbsp;manager</strong><br>Проверяет, как&nbsp;рекламодатели используют товарный знак. По&nbsp;снимкам выдачи выясняет, где&nbsp;и&nbsp;когда появлялась спорная реклама.</p>
+      </section>
+
+      <section class="case-text">
+        <h2 class="case-label">Проблема</h2>
+        <p class="case-lead">Чтобы&nbsp;убрать рекламу нарушителя из&nbsp;выдачи, менеджеру приходится вручную подавать жалобы в&nbsp;Google и&nbsp;проверять результат</p>
+        <ul class="case-list case-small">
+          <li>Менеджер сверяет, в&nbsp;каких странах у&nbsp;бренда есть права на&nbsp;товарный знак</li>
+          <li>В&nbsp;форму Google приходится вручную переносить данные и&nbsp;добавлять снимки выдачи</li>
+          <li>Нужный ответ Google легко теряется среди похожих писем</li>
+          <li>Менеджер меняет регион поиска в&nbsp;разных сервисах и&nbsp;проверяет выдачу по&nbsp;странам</li>
+        </ul>
+      </section>
+
+      <div class="case-notes">
+        <section class="case-note">
+          <h2 class="case-label">ЧТО&nbsp;ВАЖНО ДЛЯ&nbsp;БИЗНЕСА</h2>
+          <ul class="case-list case-list--tight case-small">
+            <li>Предлагать подачу жалоб за&nbsp;доплату</li>
+            <li>Привлекать команды, которым нужны и&nbsp;мониторинг, и&nbsp;подача жалоб</li>
+            <li>Удерживать клиентов, которые регулярно подают жалобы</li>
+          </ul>
+        </section>
+        <section class="case-note">
+          <h2 class="case-label">ЧТО&nbsp;ВАЖНО ДЛЯ&nbsp;ПОЛЬЗОВАТЕЛЯ</h2>
+          <ul class="case-list case-list--tight case-small">
+            <li>Находить рекламу с&nbsp;упоминанием бренда в&nbsp;Google</li>
+            <li>Видеть ответы Google на&nbsp;все&nbsp;жалобы в&nbsp;одном месте</li>
+            <li>Проверять, исчезла ли&nbsp;реклама из&nbsp;выдачи и&nbsp;не&nbsp;появилась ли&nbsp;снова</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="case-text">
+        <h2 class="case-label">Мой&nbsp;вклад</h2>
+        <p class="case-lead">Я&nbsp;спроектировал раздел, где&nbsp;сервис сам&nbsp;готовит&nbsp;жалобу, а&nbsp;менеджер подтверждает&nbsp;отправку и&nbsp;следит за&nbsp;результатом</p>
+      </section>
+
+      <div class="case-col case-stages">
+        <section class="case-note">
+          <h2 class="case-lead">Исследование</h2>
+          <ul class="case-list case-small">
+            <li>Desk research</li>
+            <li>Бенчмаркинг</li>
+            <li>Интервью</li>
+          </ul>
+        </section>
+        <section class="case-note">
+          <h2 class="case-lead">Дизайн</h2>
+          <ul class="case-list case-small">
+            <li>Концепция раздела</li>
+            <li>Сценарии</li>
+            <li>Все&nbsp;состояния</li>
+          </ul>
+        </section>
+        <section class="case-note">
+          <h2 class="case-lead">Проверка</h2>
+          <ul class="case-list case-small">
+            <li>Юзабилити-тесты</li>
+            <li>Сверка с&nbsp;макетами</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="case-section">
+        <div class="case-text">
+          <h2 class="case-label">Ключевые инсайты</h2>
+          <p class="case-lead">Даже после одобрения жалобы менеджеры вручную проверяли, исчезла ли&nbsp;реклама</p>
+        </div>
+        <ul class="case-insights" role="list">
+          <li class="case-note case-small">На&nbsp;один домен нарушителя вели объявления из&nbsp;разных стран</li>
+          <li class="case-note case-small">Менеджеры сверяли, где&nbsp;у&nbsp;бренда есть права на&nbsp;знак</li>
+          <li class="case-note case-small">Документы на&nbsp;знак были под&nbsp;рукой не&nbsp;для&nbsp;всех стран</li>
+          <li class="case-note case-small">Данные знака каждый&nbsp;раз вводили заново</li>
+          <li class="case-note case-small">Снимки выдачи прикладывали вручную</li>
+          <li class="case-note case-small">Ответ искали среди десятков похожих писем</li>
+          <li class="case-note case-small">Объявление может исчезнуть ещё до&nbsp;рассмотрения жалобы</li>
+          <li class="case-note case-small">Для&nbsp;проверки в&nbsp;каждой стране приходилось менять регион поиска</li>
+          <li class="case-note case-small">Реклама может вернуться</li>
+          <li class="case-note case-small">При&nbsp;выборе объявлений лишние данные в&nbsp;таблице путали клиентов</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <div class="case-section-text">
+          <div class="case-text">
+            <h2 class="case-label">Решение 1</h2>
+            <p class="case-lead">Сервис сам готовит жалобы в&nbsp;Google</p>
+            <p class="case-small">Для&nbsp;каждого объявления сервис составляет email в&nbsp;Google. В&nbsp;письме лежат документы о&nbsp;регистрации товарного знака пользователя и&nbsp;скриншот выдачи как доказательство нарушения.</p>
+          </div>
+          <div class="case-text">
+            <h3 class="case-label">АРГУМЕНТЫ</h3>
+            <ul class="case-list case-small">
+              <li>Главная ценность фичи в&nbsp;том, что она избавляет пользователя от&nbsp;ручной работы. Раньше ему приходилось самостоятельно проверять поисковую выдачу в&nbsp;разных регионах и&nbsp;собирать скриншоты с&nbsp;доказательствами.</li>
+              <li>При&nbsp;ручной подготовке жалобы легко перепутать документы и&nbsp;получить отказ</li>
+              <li>Пока пользователь собирает доказательства, нарушитель продолжает воровать чужой трафик.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="case-img media-outline" href="case-4/queue.webp" aria-label="Открыть снимок экрана в полном размере. Сервис подготовил к отправке три жалобы в Google на объявления MarketTrail во Франции, Германии и Канаде">
+          <img src="case-4/queue.webp" alt="Сервис подготовил к отправке три жалобы в Google на объявления MarketTrail во Франции, Германии и Канаде" width="2560" height="1652" loading="lazy">
+        </a>
+      </section>
+
+      <section class="case-section">
+        <div class="case-section-text">
+          <div class="case-text">
+            <h2 class="case-label">Решение 2</h2>
+            <p class="case-lead">Чтобы прочитать ответ Google, больше не&nbsp;нужно открывать почту. Ответы привязаны к&nbsp;каждой жалобе.</p>
+            <p class="case-small">Сервис собирает все ответы Google в&nbsp;карточке той жалобы, к&nbsp;которой они относятся. Там пользователь видит статус и&nbsp;может прочитать каждое письмо целиком.</p>
+          </div>
+          <div class="case-text">
+            <h3 class="case-label">АРГУМЕНТЫ</h3>
+            <ul class="case-list case-small">
+              <li>Раньше пользователь искал нужный ответ среди десятков похожих писем. Например, в&nbsp;теме письма на&nbsp;скриншоте есть название бренда, но&nbsp;нет ни&nbsp;страны, ни&nbsp;номера жалобы.</li>
+              <li>Если Google отклонил жалобу, пользователь сразу видит в&nbsp;письме причину отказа</li>
+            </ul>
+          </div>
+        </div>
+        <a class="case-img media-outline" href="case-4/email.webp" aria-label="Открыть снимок экрана в полном размере. В карточке жалобы BP-0029 видны домен adpulse.media, Испания и письмо Google об ограничении использования бренда Velnoriq">
+          <img src="case-4/email.webp" alt="В карточке жалобы BP-0029 видны домен adpulse.media, Испания и письмо Google об ограничении использования бренда Velnoriq" width="2560" height="1652" loading="lazy">
+        </a>
+      </section>
+
+      <section class="case-section">
+        <div class="case-section-text">
+          <div class="case-text">
+            <h2 class="case-label">Решение 3</h2>
+            <p class="case-lead">Сервис сам проверяет, исчезла ли&nbsp;реклама из&nbsp;выдачи Google</p>
+            <p class="case-small">В&nbsp;карточке жалобы видно, сколько раз за&nbsp;день сервис находил объявление. В&nbsp;примере справа Google одобрил жалобу 13&nbsp;декабря. В&nbsp;тот день сервис нашёл объявление 6&nbsp;раз, а&nbsp;за&nbsp;следующие 9&nbsp;дней ни&nbsp;разу.</p>
+          </div>
+          <div class="case-text">
+            <h3 class="case-label">АРГУМЕНТЫ</h3>
+            <ul class="case-list case-small">
+              <li>Раньше даже после одобрения жалобы пользователю приходилось вручную менять регион поиска и&nbsp;проверять выдачу в&nbsp;каждой стране</li>
+              <li>Объявление может исчезнуть на&nbsp;день и&nbsp;вернуться. Если проверить выдачу только один раз, легко пропустить повторное нарушение.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="case-img media-outline" href="case-4/chart.webp" aria-label="Открыть снимок экрана в полном размере. График по жалобе BP-0029. В день одобрения сервис нашёл объявление шесть раз, затем девять дней не находил его.">
+          <img src="case-4/chart.webp" alt="График по жалобе BP-0029. В день одобрения сервис нашёл объявление шесть раз, затем девять дней не находил его." width="2560" height="1652" loading="lazy">
+        </a>
+      </section>
+
+      <section class="case-section">
+        <div class="case-section-text">
+          <div class="case-text">
+            <h2 class="case-label">Решение 4</h2>
+            <p class="case-lead">Если реклама возвращается, сервис сам подаёт новую жалобу</p>
+            <p class="case-small">В&nbsp;примере справа сервис 9&nbsp;дней не&nbsp;находил объявление, а&nbsp;23&nbsp;декабря оно снова появилось в&nbsp;выдаче. В&nbsp;тот&nbsp;же день сервис отправил в&nbsp;Google новую жалобу со&nbsp;свежим скриншотом выдачи.</p>
+          </div>
+          <div class="case-text">
+            <h3 class="case-label">АРГУМЕНТЫ</h3>
+            <ul class="case-list case-small">
+              <li>Пользователь уже проверил объявление, когда подавал первую жалобу. Подтверждать отправку ещё раз ему не&nbsp;нужно.</li>
+              <li>Если реклама вернётся в&nbsp;пятницу вечером, за&nbsp;выходные бренд может потерять часть трафика. Сервис отправит жалобу, даже если пользователь не&nbsp;на&nbsp;связи.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="case-img media-outline" href="case-4/history.webp" aria-label="Открыть снимок экрана в полном размере. История обращений по рекламе в Испании. 23 декабря сервис снова обнаружил объявление и отправил повторную жалобу BP-0202.">
+          <img src="case-4/history.webp" alt="История обращений по рекламе в Испании. 23 декабря сервис снова обнаружил объявление и отправил повторную жалобу BP-0202." width="2560" height="1652" loading="lazy">
+        </a>
+      </section>
+
+      <section class="case-section">
+        <div class="case-section-text">
+          <div class="case-text">
+            <h2 class="case-label">Решение 5</h2>
+            <p class="case-lead">Пользователь может отправить сразу несколько жалоб</p>
+            <p class="case-small">Я&nbsp;сгруппировал объявления по&nbsp;доменам. В&nbsp;примере справа пользователь одним кликом выбирает все три объявления MarketTrail. Если бренд разрешил магазину такую рекламу, можно добавить весь домен в&nbsp;исключения.</p>
+          </div>
+          <div class="case-text">
+            <h3 class="case-label">АРГУМЕНТЫ</h3>
+            <ul class="case-list case-small">
+              <li>На&nbsp;один домен могут приходиться десятки жалоб. Пользователь подтверждает отправку один раз, а&nbsp;Google получает отдельную жалобу на&nbsp;каждое объявление.</li>
+              <li>Пользователю не&nbsp;нужно проверять каждое новое объявление партнёра. Если договорённости изменятся, домен можно убрать из&nbsp;исключений. История жалоб сохранится.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="case-img media-outline" href="case-4/queue.webp" aria-label="Открыть снимок экрана в полном размере. Выбраны все три объявления MarketTrail. На панели доступны отправка жалоб и добавление домена в исключения.">
+          <img src="case-4/queue.webp" alt="Выбраны все три объявления MarketTrail. На панели доступны отправка жалоб и добавление домена в исключения." width="2560" height="1652" loading="lazy">
+        </a>
+      </section>
+
+      <section class="case-section">
+        <h2 class="case-section-title">Результат</h2>
+        <div class="case-text">
+          <p class="case-lead">За&nbsp;первый месяц клиенты отправили через&nbsp;сервис несколько тысяч жалоб. Google одобрил ≈70% из&nbsp;них.</p>
+          <ul class="case-list case-small">
+            <li>Мониторинг показал, что&nbsp;после одобрения жалоб реклама исчезла из&nbsp;выдачи</li>
+            <li>На&nbsp;тестах клиенты сказали, что&nbsp;готовы платить за&nbsp;подачу жалоб. Мы&nbsp;включили её&nbsp;в&nbsp;бизнес-тариф.</li>
+            <li>Отдел продаж привлёк новые команды, которым было важно находить нарушения и&nbsp;подавать жалобы в&nbsp;одном сервисе</li>
+            <li>Пользователи стали чаще заходить в&nbsp;сервис</li>
+            <li>Клиенты попросили добавить подачу жалоб в&nbsp;Bing</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="case-end" aria-label="Дальше">
+        <a class="button button-big" href="index.html">НА ГЛАВНУЮ</a>
+      </nav>
+    </main>
+  </body>
+</html>
